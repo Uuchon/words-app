@@ -1,0 +1,9 @@
+Kotoba Forest 3 — 自動取得設定
+1. https://aistudio.google.com/apikey で Gemini API キーを作成。無料枠対象のプロジェクト・モデルを選択。キーをアプリやGitHubに書かない。
+2. Supabase の Authentication > Users で自分のユーザーID (UUID) をコピー。
+3. Edge Functions の Secrets に GEMINI_API_KEY と KOTOBA_OWNER_ID を登録。必要なら GEMINI_MODEL に利用可能なモデル名を設定（初期値 gemini-2.5-flash）。
+4. Edge Functions > Deploy a new function > Via Editor で word-lookup を作成。supabase/functions/word-lookup/index.ts の全文を貼り付けてデプロイ。
+5. 関数の Verify JWT 設定をOFFにする（関数内部で Supabase Auth の getUser と所有者IDを検証するため）。CLI利用時は supabase functions deploy word-lookup --no-verify-jwt。
+6. 既存アプリと同じ公開URLに index.html, app.js, sw.js, retro.css 等のアプリファイルを上書き。supabase フォルダや設定ガイドは公開不要。事前にJSONバックアップを保存。既存SQLの再実行は不要。
+7. アプリにログインし、登録 > 単語を入力して自動取得 > 言語と単語を入力 > 自動取得 > 内容確認 > 保存。
+注意: Geminiの無料枠は変更されることがあります。課金を有効にしない運用を推奨。入力した単語と例文テーマはGoogleへ送信されます。AI出力は誤ることがあります。辞書APIとの照合は未実装。ネット接続が必要。実際のAPI接続は未検証。
